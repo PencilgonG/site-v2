@@ -1,0 +1,59 @@
+[
+  {
+    "id": "123456789012345678",
+    "username": "R212Bronn",
+    "displayName": "R212 Brønn",
+    "discriminator": "0420",
+    "discriminatorMod": 0,
+    "avatarHash": null,
+    "role": "Top",
+    "rank": "Emerald 2",
+    "wr": 54,
+    "bio": "Toplane enjoyer. Split push enjoyer.",
+    "links": { "opgg": "https://www.op.gg/summoners/euw/R212Bronn" }
+  },
+  {
+    "id": "223456789012345678",
+    "username": "Blast",
+    "displayName": "Blast",
+    "discriminator": "1234",
+    "discriminatorMod": 4,
+    "avatarHash": null,
+    "role": "Jungle",
+    "rank": "Diamond 4",
+    "wr": 57
+  },
+  {
+    "id": "323456789012345678",
+    "username": "Pimp",
+    "displayName": "[KKC]Pimp",
+    "discriminator": "9999",
+    "discriminatorMod": 4,
+    "avatarHash": null,
+    "role": "Mid",
+    "rank": "Plat 1",
+    "wr": 51
+  },
+  {
+    "id": "423456789012345678",
+    "username": "Gin",
+    "displayName": "Pencilgon",
+    "discriminator": "7777",
+    "discriminatorMod": 2,
+    "avatarHash": null,
+    "role": "ADC",
+    "rank": "Emerald 2",
+    "wr": 54
+  },
+  {
+    "id": "523456789012345678",
+    "username": "Cha_Yne",
+    "displayName": "Cha_Yne",
+    "discriminator": "5555",
+    "discriminatorMod": 0,
+    "avatarHash": null,
+    "role": "Support",
+    "rank": "Gold 1",
+    "wr": 49
+  }
+]

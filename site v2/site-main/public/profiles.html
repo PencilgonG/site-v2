@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MYG — Profils</title>
+
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/profiles.css" />
+  <style>
+    /* mini styles nécessaires si /css/profiles.css n'est pas là */
+    .page { max-width: 1200px; margin: 0 auto; padding: 24px; }
+    .row   { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+    .bucket { padding: 16px 0; border-top: 1px solid #2b2f36; }
+    .bucket h2 { font-size: 14px; letter-spacing: .2em; color:#98a2b3; }
+    .bubbles { display:flex; gap:16px; flex-wrap:wrap; align-items:center; }
+    .bubble {
+      width:96px; height:96px; border-radius:999px; border:0; cursor:pointer;
+      background: radial-gradient(120% 120% at 30% 20%, #1e2630, #0c1116);
+      display:grid; place-items:center; transition: transform .15s ease, box-shadow .15s ease;
+      box-shadow: 0 0 0 1px rgba(255,255,255,.04) inset;
+    }
+    .bubble:hover { transform: scale(1.06); box-shadow: 0 0 0 2px rgba(255,255,255,.08) inset; }
+    .bubble img { width:84px; height:84px; border-radius:999px; object-fit:cover; }
+    .bucket .empty { color:#6b7280; font-style:italic; }
+    /* tooltip simple */
+    .bubble[data-tooltip]:hover::after{
+      content: attr(data-tooltip);
+      position:absolute; translate:-50% -120%;
+      background:#111827; color:#e5e7eb; font-size:12px; padding:6px 8px; border-radius:6px;
+      white-space:nowrap; box-shadow:0 6px 20px rgba(0,0,0,.35);
+    }
+    /* MODAL */
+    .modal { position:fixed; inset:0; display:none; }
+    .modal[aria-hidden="false"]{ display:block; }
+    .modal__backdrop{ position:absolute; inset:0; backdrop-filter: blur(8px); background:rgba(0,0,0,.45); }
+    .modal__panel{
+      position:relative; max-width:720px; margin:6vh auto; background:#0f1520; border-radius:18px; overflow:hidden;
+      border:1px solid rgba(255,255,255,.06); box-shadow:0 20px 60px rgba(0,0,0,.45);
+    }
+    .modal__header{ display:flex; gap:16px; padding:20px; align-items:center;
+      background:linear-gradient(180deg, #0f1520 0%, #0b111a 100%);
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .modal__avatar{ width:96px; height:96px; border-radius:12px; object-fit:cover; box-shadow:0 0 0 1px rgba(255,255,255,.08) inset; }
+    .modal__info h2{ margin:0 0 4px 0; font-size:22px; color:#f2f4f7; }
+    .modal__info p{ margin:2px 0; color:#9aa4b2; }
+    .modal__body{ padding:18px 20px 24px; }
+    .pill{ display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border-radius:999px; background:#111827; color:#d1d5db; font-size:12px; }
+    .pill + .pill{ margin-left:8px; }
+    .modal__links a{ color:#facc15; text-decoration:none; margin-right:12px; }
+    .modal__close{ position:absolute; top:10px; right:10px; background:#0b111a; color:#e5e7eb; border:1px solid rgba(255,255,255,.08); border-radius:8px; padding:6px 10px; cursor:pointer;}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="row" style="justify-content:space-between;">
+      <h1>Profils</h1>
+      <div class="row">
+        <input id="searchInput" type="search" placeholder="Rechercher un joueur" style="padding:10px 12px;border-radius:10px;background:#0b111a;color:#e5e7eb;border:1px solid #1f2937" />
+        <select id="roleFilter" style="padding:10px 12px;border-radius:10px;background:#0b111a;color:#e5e7eb;border:1px solid #1f2937">
+          <option value="">Tous les rôles</option>
+          <option>TOP</option><option>JUNGLE</option><option>MID</option><option>ADC</option><option>SUPPORT</option><option>AUTRE</option>
+        </select>
+      </div>
+    </header>
+
+    <section class="bucket">
+      <h2>TOP</h2>
+      <div id="bucket-top" class="bubbles"></div>
+    </section>
+    <section class="bucket">
+      <h2>JUNGLE</h2>
+      <div id="bucket-jungle" class="bubbles"></div>
+    </section>
+    <section class="bucket">
+      <h2>MID</h2>
+      <div id="bucket-mid" class="bubbles"></div>
+    </section>
+    <section class="bucket">
+      <h2>ADC</h2>
+      <div id="bucket-adc" class="bubbles"></div>
+    </section>
+    <section class="bucket">
+      <h2>SUPPORT</h2>
+      <div id="bucket-support" class="bubbles"></div>
+    </section>
+    <section class="bucket">
+      <h2>AUTRE</h2>
+      <div id="bucket-other" class="bubbles"></div>
+    </section>
+  </main>
+
+  <!-- MODAL -->
+  <div id="profileModal" class="modal" aria-hidden="true">
+    <div class="modal__backdrop"></div>
+    <div class="modal__panel">
+      <button class="modal__close" aria-label="Fermer">Fermer</button>
+      <div class="modal__header">
+        <img class="modal__avatar" src="" alt="" />
+        <div class="modal__info">
+          <h2></h2>
+          <p class="line1"></p>
+          <p class="line2"></p>
+        </div>
+      </div>
+      <div class="modal__body"></div>
+    </div>
+  </div>
+
+  <!-- charge le JS CORRECT -->
+  <script src="/js/profiles.js" defer></script>
+</body>
+</html>

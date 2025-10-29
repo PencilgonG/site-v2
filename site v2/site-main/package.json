@@ -1,0 +1,27 @@
+{
+  "name": "myg-site",
+  "version": "1.0.0",
+  "description": "Frontend + backend Express pour MYG Inhouses — profils et avatars Discord",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "cheerio": "^1.1.2",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.1",
+    "morgan": "^1.10.0",
+    "nocache": "^4.0.0",
+    "node-fetch": "^3.3.2",
+    "p-limit": "^7.2.0",
+    "pg": "^8.12.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "author": "Pencilgon",
+  "license": "MIT"
+}
